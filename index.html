@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💖 Love Universe Game</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+  background:#000;
+}
+
+/* 🌈 LOGIN BACKGROUND */
+#login{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  overflow:hidden;
+
+  background: linear-gradient(-45deg,#12001f,#1a0033,#000,#2a004f);
+  background-size:400% 400%;
+  animation: bgMove 10s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* glowing orbs */
+.glow{
+  position:absolute;
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  background:rgba(255,192,203,0.2);
+  filter:blur(60px);
+  animation: float 6s infinite ease-in-out;
+}
+
+.glow:nth-child(1){top:10%;left:20%;}
+.glow:nth-child(2){bottom:10%;right:20%;}
+.glow:nth-child(3){top:50%;left:60%;}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-30px);}
+  100%{transform:translateY(0);}
+}
+
+/* BUTTON */
+#catchBtn{
+  position:absolute;
+  padding:12px 25px;
+  border-radius:25px;
+  border:none;
+  background:pink;
+  cursor:pointer;
+  transition:0.15s;
+  z-index:2;
+}
+
+/* lyrics vibe */
+.lyrics{
+  position:absolute;
+  bottom:12%;
+  font-size:16px;
+  opacity:0.8;
+  animation: fade 6s infinite;
+}
+
+@keyframes fade{
+  0%{opacity:0; transform:translateY(10px);}
+  50%{opacity:1;}
+  100%{opacity:0; transform:translateY(-10px);}
+}
+
+/* APP */
+#app{
+  display:none;
+}
+
+.header{
+  padding:10px;
+  background:#111;
+}
+
+.chat{
+  height:60vh;
+  overflow:auto;
+  padding:10px;
+  text-align:left;
+}
+
+.msg{
+  margin:5px;
+  padding:8px;
+  border-radius:10px;
+  max-width:70%;
+}
+
+.bot{
+  background:#222;
+}
+
+/* FLOATING */
+.item{
+  position:fixed;
+  top:-20px;
+  animation: fall linear forwards;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+
+#win{
+  display:none;
+  font-size:20px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 MUSIC -->
+<audio id="bgmusic" loop>
+  <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<!-- LOGIN -->
+<div id="login">
+
+  <div class="glow"></div>
+  <div class="glow"></div>
+  <div class="glow"></div>
+
+  <h2>🎮 Catch me if you can 😏❤️</h2>
+
+  <button id="catchBtn" onmouseover="run()" onclick="win()">
+    Catch Me 😏
+  </button>
+
+  <!-- SAFE LYRIC VIBE -->
+  <div class="lyrics">
+    Every breath… every move… ❤️<br>
+    I’m somewhere close 😌<br>
+  </div>
+
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="header">💬 Love Universe</div>
+
+  <div class="chat" id="chat"></div>
+
+  <div id="win">❤️ You caught me… now you're mine 😌💖</div>
+</div>
+
+<script>
+
+let attempts = 0;
+let unlocked = false;
+
+/* MUSIC START ON CLICK */
+window.addEventListener("click", () => {
+  document.getElementById("bgmusic").play();
+});
+
+/* RUN AWAY BUTTON */
+function run(){
+  let btn = document.getElementById('catchBtn');
+
+  if(unlocked) return;
+
+  attempts++;
+
+  if(attempts > 3) return;
+
+  let x = Math.random() * (window.innerWidth - 120);
+  let y = Math.random() * (window.innerHeight - 120);
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+
+  const texts = [
+    "hehe 😏",
+    "oops 😆",
+    "not yet ❤️",
+    "almost 🫣",
+    "try again 😌"
+  ];
+
+  btn.innerText = texts[Math.floor(Math.random()*texts.length)];
+}
+
+/* WIN */
+function win(){
+
+  unlocked = true;
+
+  document.getElementById('login').style.display="none";
+  document.getElementById('app').style.display="block";
+  document.getElementById('win').style.display="block";
+
+  startEffects();
+
+  bot("finally… you caught me 😏❤️");
+  bot("I was waiting for you 💖");
+}
+
+/* CHAT */
+function bot(text){
+  let d = document.createElement('div');
+  d.className = "msg bot";
+  d.innerText = text;
+  document.getElementById('chat').appendChild(d);
+}
+
+/* FLOATING EFFECTS */
+function spawn(text){
+  let d = document.createElement('div');
+  d.className = "item";
+  d.innerText = text;
+
+  d.style.left = Math.random() * 100 + "vw";
+  d.style.fontSize = (10 + Math.random()*20) + "px";
+  d.style.animationDuration = (3 + Math.random()*3) + "s";
+
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),6000);
+}
+
+function startEffects(){
+  setInterval(()=>{
+    spawn("❤️");
+    spawn("🌸");
+    spawn("SHENAL");
+    spawn("SEEYA");
+    spawn("BBY");
+  },300);
+}
+
+</script>
+
+</body>
+</html>
